@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crown Coconut Oil | Premium Branding</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+:root {
+    --crown-gold: #C9A227;
+    --crown-gold-dark: #A6851F; 
+    --crown-green: #2e7d32;
+    --crown-red: #87211F; 
+    --text-dark: #000000;
+    --bg-site: #FEF5EF; 
+}
+
+/* --- ENHANCED REVEAL SYSTEM --- */
+.reveal-up,
+.reveal-left,
+.reveal-right,
+.reveal-scale,
+.reveal-rotate,
+.reveal-down {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.reveal-up { transform: translateY(25px); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease; }
+.reveal-up.active { opacity: 1; transform: translateY(0); }
+
+.reveal-left { transform: translateX(-60px); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease; }
+.reveal-left.active { opacity: 1; transform: translateX(0); }
+
+.reveal-right { transform: translateX(60px); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease; }
+.reveal-right.active { opacity: 1; transform: translateX(0); }
+
+.reveal-scale { transform: scale(1.15); transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease; }
+.reveal-scale.active { opacity: 1; transform: scale(1); }
+
+.reveal-rotate { transform: translateY(30px) rotate(4deg); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease; }
+.reveal-rotate.active { opacity: 1; transform: translateY(0) rotate(0deg); }
+
+.reveal-down { transform: translateY(-40px); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease; }
+.reveal-down.active { opacity: 1; transform: translateY(0); }
+
+.hero-image-reveal {
+    opacity: 0;
+    transform: translateX(80px) scale(1.3);
+    transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.5s ease;
+    will-change: transform, opacity;
+}
+.hero-image-reveal.active { opacity: 1; transform: translateX(0) scale(1); }
+
+.about-visual-reveal {
+    opacity: 0;
+    transform: translateX(-60px) scale(1.05);
+    transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+    will-change: transform, opacity;
+}
+.about-visual-reveal.active { opacity: 1; transform: translateX(0) scale(1); }
+
+.essence-image-reveal {
+    opacity: 0;
+    transform: translateX(100px) scale(1.2);
+    transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.5s ease;
+    will-change: transform, opacity;
+}
+.essence-image-reveal.active { opacity: 1; transform: translateX(0) scale(1); }
+
+.delivery-image-reveal {
+    opacity: 0;
+    transform: translateX(-60px) scale(1.1);
+    transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+    will-change: transform, opacity;
+}
+.delivery-image-reveal.active { opacity: 1; transform: translateX(0) scale(1); }
+
+.contact-reveal-wrapper {
+    position: absolute;
+    left: 50%;
+    opacity: 0;
+    transform: translateX(-50%) translateY(40px) scale(0.95);
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s ease;
+    will-change: transform, opacity;
+}
+.contact-reveal-wrapper.active { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+
+.feature-strip-container.reveal-up { transform: translate(30px, -45px); }
+.feature-strip-container.reveal-up.active { transform: translate(30px, -70px); }
+
+.delay-1 { transition-delay: 0.12s; }
+.delay-2 { transition-delay: 0.24s; }
+.delay-3 { transition-delay: 0.36s; }
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--bg-site); 
+            color: var(--text-dark); 
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Nav & Brand Load State */
+        .brand-stack, nav { 
+            transform: translateY(-100px);
+            opacity: 0;
+            transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+        }
+        
+        body.loaded .brand-stack,
+        body.loaded nav { transform: translateY(0); opacity: 1; }
+
+        nav.nav-hidden { transform: translateY(-100px) !important; opacity: 0 !important; pointer-events: none; }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 60px 8%; 
+            position: absolute; 
+            width: 100%;
+            top: 0; 
+            z-index: 1000;
+        }
+
+        .brand-stack { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .logo-container img { height: 75px; width: auto; display: block; }
+        .brand-text-main { color: var(--crown-red); font-weight: 700; font-size: 22px; line-height: 0.9; margin-top: -2px; }
+        .brand-text-sub { font-size: 10px; font-weight: 400; text-transform: uppercase; line-height: 1; margin-top: 0px; }
+
+        nav { 
+            display: flex; 
+            gap: 50px; 
+            position: fixed; 
+            right: 8%;
+            top: 45px; 
+            z-index: 1001;
+        }
+
+        nav a { text-decoration: none; color: var(--text-dark); font-size: 18px; font-weight: 500; position: relative; padding: 5px 0; }
+        nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background-color: var(--crown-gold); transition: width 0.3s ease; }
+        nav a:hover::after { width: 100%; }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: transparent;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            color: #000;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .menu-toggle svg { width: 26px; height: 26px; display: block; }
+
+        /* --- BUTTONS --- */
+        .btn-group { display: flex; gap: 20px; }
+        .mobile-cta { display: none; }
+        .btn-gold, .btn-outline, .btn-shop-gold { 
+            display: flex; align-items: center; justify-content: center;
+            padding: 16px 45px; border-radius: 50px; text-decoration: none; 
+            font-weight: 600; position: relative;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .btn-gold, .btn-shop-gold { background-color: var(--crown-gold); color: white; border: 1.5px solid var(--crown-gold); gap: 12px; }
+        .btn-outline { border: 1.5px solid var(--text-dark); color: var(--text-dark); background-color: transparent; font-weight: 500; }
+
+        .btn-gold:hover, .btn-shop-gold:hover { transform: scale(1.05); background-color: var(--crown-gold-dark); border-color: var(--crown-gold-dark); }
+        .btn-outline:hover { transform: scale(1.05); background-color: var(--text-dark); color: white; }
+
+        .btn-gold svg, .btn-shop-gold svg { width: 20px; height: 20px; stroke-width: 2.5px; transform: rotate(-45deg); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .btn-gold:hover svg, .btn-shop-gold:hover svg { transform: rotate(0deg); } 
+
+        .btn-process { 
+            display: inline-flex; align-items: center; border: 1.5px solid #000; color: #000; 
+            padding: 18px 50px; border-radius: 50px; text-decoration: none; 
+            font-weight: 600; font-size: 16px; margin-top: 30px; position: relative; 
+            z-index: 10; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); width: fit-content; gap: 12px;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+        .btn-process svg { width: 20px; height: 20px; stroke-width: 2.5px; transform: rotate(-45deg); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .btn-process:hover { transform: scale(1.05); background-color: #000; color: white; }
+        .btn-process:hover svg { transform: rotate(0deg); stroke: white; }
+
+        /* --- HERO SECTION --- */
+        .hero { height: 100vh; display: flex; align-items: center; padding-left: 8%; padding-top: 100px; position: relative; }
+        .hero-text { flex: 0 0 45%; z-index: 20; display: flex; flex-direction: column; align-items: flex-start; }
+        .hero-tagline { color: var(--crown-green); font-weight: 600; font-size: 18px; margin-bottom: 25px; letter-spacing: 1.5px; }
+        .hero-title-group { display: flex; flex-direction: column; align-items: center; margin-bottom: 45px; }
+        .hero-text h1 { font-size: clamp(32px, 4.5vw, 52px); font-weight: 600; line-height: 1; white-space: nowrap; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+        .hero-text h2 { font-size: 24px; font-weight: 500; text-align: center; width: 100%; }
+        .hero-desc { font-size: 16px; margin-bottom: 45px; max-width: 420px; }
+        .hero-image-container { position: absolute; right: 0; top: 60px; width: 54%; height: calc(100% - 60px); overflow: hidden; z-index: 1; }
+        .hero-image-container img { width: 100%; height: 100%; object-fit: cover; transform: translateX(-5%) scale(1); }
+
+        /* --- ABOUT SECTION --- */
+        .about-section { padding: 120px 8% 40px; background-color: var(--bg-site); }
+        .about-section h2 { font-size: 38px; text-align: center; font-weight: 600; margin-bottom: 60px; color: #000; position: relative; z-index: 10; }
+        .about-section h2 span { color: var(--crown-gold); }
+        .about-content { display: flex; align-items: center; max-width: 1900px; margin: 0 auto; margin-left: 18%; position: relative; }
+        .about-visual { flex: 0 0 65%; margin-left: -18%; position: relative; min-height: 800px; display: flex; align-items: center; }
+        .about-visual-wrapper { position: relative; width: 100%; overflow: visible; }
+        .about-visual-wrapper img { width: 100%; display: block; transform: scale(1.96); transform-origin: center center; } 
+        .right-column-group { flex: 0 0 55%; display: flex; align-items: center; position: relative; z-index: 10; margin-left: -2%; gap: 60px; }
+        .feature-strip-container { flex: 0 0 125px; display: flex; justify-content: center; }
+        .feature-strip-container img { width: 100%; height: auto; display: block; filter: saturate(1.15) contrast(1.05) brightness(1.02) blur(0.2px); image-rendering: -webkit-optimize-contrast; }
+        .features-list { display: flex; flex-direction: column; justify-content: space-between; height: 600px; padding: 10px 0; gap: 15px; }
+        .feature-text { display: flex; flex-direction: column; justify-content: center; }
+        .feature-title { font-weight: 600; font-size: 28px; color: #000; line-height: 1.1; }
+        .feature-sub { font-size: 20px; color: #000000; }
+
+        /* --- ESSENCE SECTION --- */
+        .essence-section { padding: 80px 0 100px 8%; background-color: var(--bg-site); position: relative; }
+        .essence-section h2 { font-size: 38px; text-align: center; font-weight: 600; margin-bottom: 80px; color: #000; padding-right: 8%; position: relative; z-index: 20; }
+        .essence-section h2 span { color: var(--crown-red); }
+        .essence-container { display: flex; align-items: center; justify-content: space-between; max-width: 100%; margin: 0; position: relative; }
+        .essence-content { flex: 0 0 35%; max-width: 500px; z-index: 20; position: relative; }
+        .essence-content h3 { font-size: 32px; font-weight: 600; margin-bottom: 25px; color: #000; }
+        .essence-content h3 span { color: var(--crown-green); }
+        .essence-content p { font-size: 16px; line-height: 1.8; color: #000; }
+        .essence-body-mobile { display: none; }
+        .essence-image { flex: 0 0 65%; display: flex; justify-content: flex-end; position: relative; overflow: visible; z-index: 1; transform: translateX(45px); }
+        .essence-image img { width: 100%; max-height: 850px; object-fit: contain; display: block; transform: scale(1.38); transform-origin: center right; }
+
+        /* --- EXPERIENCE SECTION --- */
+        .experience-section { padding: 80px 8% 100px; background-color: var(--bg-site); text-align: center; color: #000000; }
+        .experience-header { margin-bottom: 80px; }
+        .experience-header h2 { font-size: 38px; font-weight: 600; margin-bottom: 10px; color: #000; }
+        .experience-header h2 span { color: var(--crown-gold); }
+        .experience-header p { font-size: 24px; font-weight: 500; color: #000; }
+        .experience-grid { display: flex; justify-content: center; gap: 80px; max-width: 1300px; margin: 0 auto; }
+        .experience-card { flex: 1; display: flex; flex-direction: column; align-items: center; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .card-image-wrapper { position: relative; width: 100%; max-width: 320px; aspect-ratio: 1 / 1; margin-bottom: 50px; overflow: visible; }
+        .main-card-img { width: 100%; height: 100%; object-fit: cover; border-radius: 70px; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
+        .experience-card:hover { transform: translateY(-12px); }
+        .experience-card:hover .main-card-img { transform: scale(1.08); }
+        .floating-icon { position: absolute; bottom: -35px; left: 50%; transform: translateX(-50%); width: 85px; height: 85px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.05); z-index: 5; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s ease; }
+        .experience-card:hover .floating-icon { transform: translateX(-50%) translateY(-5px) scale(1.05); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+        .floating-icon img { width: 45px; height: auto; display: block;}
+        .aroma-card .floating-icon img { transform: scale(1.15); } 
+        .texture-card .floating-icon img { transform: translateY(-4px); } 
+        .cooking-card .floating-icon img { transform: scale(1.45); } 
+        .experience-card h3 { font-size: 26px; font-weight: 600; margin-bottom: 12px; color: #000; }
+        .experience-card p { font-size: 16px; color: #000; max-width: 240px; line-height: 1.4; }
+
+        /* --- DELIVERY SECTION --- */
+        .delivery-section { padding: 60px 8% 100px; background-color: var(--bg-site); display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; }
+        .delivery-header { text-align: center; margin-bottom: 40px; position: relative; z-index: 20; }
+        .delivery-header h2 { font-size: 38px; font-weight: 600; color: #000; }
+        .delivery-container { display: flex; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; position: relative; }
+        .delivery-visual { flex: 0 0 50%; position: relative; z-index: 1; }
+        .delivery-visual img { width: 172%; transform: translateX(-12%); display: block; pointer-events: none; }
+        .delivery-content { flex: 0 0 50%; padding-left: 50px; text-align: left; position: relative; z-index: 10; }
+        .serving-box h3 { font-size: 26px; font-weight: 600; margin-bottom: 15px; color: #000; }
+        .serving-box p { font-size: 16px; max-width: 480px; margin-bottom: 45px; color: #000; line-height: 1.6; }
+        .delivery-cta { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 480px; margin-top: 35px; }
+        .delivery-tag { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #000; opacity: 0.85; letter-spacing: 0.3px; }
+        .premium-box-icon { width: 20px; height: 20px; stroke: #000; stroke-width: 1.5; fill: none; }
+
+        /* --- CONNECT SECTION --- */
+        .connect-section { padding: 100px 8% 20px; background-color: var(--bg-site); }
+        .connect-header { text-align: center; margin-bottom: 80px; } 
+        .connect-header h2 { font-size: 38px; font-weight: 600; }
+        .connect-header h2 span { color: var(--crown-gold); }
+        .connect-header p { font-size: 22px; font-weight: 500; color: #000; margin-top: 5px; }
+        .connect-grid { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; position: relative; min-height: 400px; gap: 30px; }
+        .stat-message { flex: 0 0 25%; }
+        .stat-message h3 { font-size: 32px; font-weight: 600; line-height: 1.3; color: #000; max-width: 250px; }
+        .contact-details { width: 440px; display: flex; flex-direction: column; gap: 20px; padding: 45px; border: 1px solid rgba(0,0,0,0.08); border-radius: 40px; background-color: rgba(255, 255, 255, 0.4); box-shadow: 0 15px 40px rgba(0,0,0,0.03); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease; }
+        .contact-details h4 { font-size: 22px; font-weight: 600; margin-bottom: 8px; color: #000; transition: transform 0.5s ease, color 0.4s ease; }
+        .contact-link { display: flex; align-items: center; gap: 15px; text-decoration: none; color: #000; font-size: 17px; font-weight: 500; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease, opacity 0.3s ease; }
+        .contact-details:hover { background-color: rgba(255, 255, 255, 0.7); transform: translateY(-5px); }
+        .contact-details:hover h4 { transform: translateX(5px); color: var(--crown-green); }
+        .contact-link:hover { transform: translateX(10px); opacity: 1; color: var(--crown-gold); }
+        .contact-link img { width: 26px; height: auto; transition: transform 0.4s ease, filter 0.4s ease; }
+        .contact-link:hover img { transform: scale(1.1); filter: invert(66%) sepia(51%) saturate(546%) hue-rotate(11deg) brightness(92%) contrast(88%); }
+        .wholesale-cta-block { flex: 0 0 30%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px; margin-left: 20px; }
+        .wholesale-cta-block h4 { font-size: 26px; font-weight: 600; color: #000; margin-top: -15px; }
+        .btn-whatsapp-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1.5px solid #000; padding: 14px 40px; border-radius: 50px; text-decoration: none; color: #000; font-weight: 600; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .btn-whatsapp-cta:hover { background-color: #000; color: #fff; transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .btn-whatsapp-cta img { width: 20px; transition: filter 0.3s ease; }
+        .btn-whatsapp-cta:hover img { filter: invert(1) brightness(2); }
+        .wholesale-cta-block p { font-size: 14px; color: #666; }
+        .wholesale-footer { border-top: 1px solid rgba(0,0,0,0.05); padding-top: 30px; margin-top: 30px; } 
+        .footer-flex { display: flex; justify-content: center; align-items: center; }
+        .footer-brand-stack { display: flex; flex-direction: column; align-items: center; text-align: center; transform: scale(1.4); transform-origin: center center; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); cursor: default; }
+        .footer-brand-stack img { width: 120px; margin-bottom: 2px; display: block; }
+        .footer-brand-stack:hover { transform: scale(1.5); }
+        
+        .legal-bar { background-color: var(--crown-green); color: white; padding: 22px 8%; display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-top: 60px; }
+        .legal-bar span:first-child { font-size: 20px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; }
+
+        /* --- TABLET / DESKTOP-SITE-ON-MOBILE FIX --- */
+        @media (min-width: 769px) and (max-width: 1100px) {
+            .hero { flex-direction: column; height: auto; min-height: 100vh; padding: 100px 5% 40px; }
+            .hero-text { flex: 0 0 100%; align-items: center; text-align: center; }
+            .hero-image-container { position: relative; right: auto; top: auto; width: 100%; max-width: 400px; height: auto; margin: 20px auto 0; }
+            .hero-image-container img { object-fit: contain; transform: none; }
+        }
+
+        /* --- MOBILE SURGERY: EXACT MATCH TO FRAMER SCREENSHOT --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 18px !important;
+                background: transparent;
+                position: fixed !important;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 72px;
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                width: 100% !important;
+                transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            }
+
+            .brand-stack { transform: scale(0.44) !important; transform-origin: left center !important; }
+
+            .menu-toggle { display: inline-flex; }
+
+            nav {
+                position: fixed !important;
+                top: 78px !important;
+                left: 16px !important;
+                right: 16px !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 14px !important;
+                padding: 16px 18px !important;
+                background: rgba(255, 255, 255, 0.92) !important;
+                border-radius: 18px !important;
+                box-shadow: 0 18px 50px rgba(0, 0, 0, 0.12) !important;
+                z-index: 1001 !important;
+                opacity: 0 !important;
+                transform: translateY(-10px) !important;
+                pointer-events: none !important;
+                visibility: hidden !important;
+                transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease !important;
+            }
+
+            nav.is-open { opacity: 1 !important; transform: translateY(0) !important; pointer-events: auto !important; visibility: visible !important; }
+            nav a { font-size: 16px !important; font-weight: 600 !important; }
+            nav.nav-hidden { opacity: 0 !important; transform: translateY(-10px) !important; pointer-events: none !important; visibility: hidden !important; }
+            header.header-hidden { transform: translateY(-100%) !important; }
+
+            /* HERO STACKED (COLUMN) */
+            .hero {
+                height: auto !important;
+                min-height: calc(100vh - 45px);
+                padding: 110px 18px 40px !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                gap: 0;
+            }
+
+            .hero-text { flex: 0 0 auto !important; width: 100% !important; max-width: 420px; align-items: center !important; text-align: center !important; }
+            .hero-tagline { font-size: 16px !important; margin-bottom: 12px !important; line-height: 1.2; font-weight: 600; letter-spacing: 1px; }
+            .hero-title-group { margin-bottom: 16px !important; align-items: center !important; }
+            .hero-text h1 { font-size: 30px !important; line-height: 1.1 !important; margin-bottom: 6px !important; white-space: normal !important; letter-spacing: 1.2px; }
+            .hero-text h2 { font-size: 18px !important; text-align: center !important; line-height: 1.2; }
+            .hero-desc { font-size: 13px !important; line-height: 1.5 !important; margin-bottom: 38px !important; max-width: 320px; }
+
+            .desktop-cta { display: none !important; }
+            .mobile-cta { display: flex !important; margin-top: 30px !important; position: relative; z-index: 2; }
+
+            .btn-group { flex-direction: row !important; gap: 14px !important; width: 100%; justify-content: center; }
+            .btn-gold, .btn-outline {
+                width: 140px !important;
+                height: 50px !important;
+                font-size: 14px !important;
+                padding: 0 !important;
+                border-radius: 40px !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+
+            .hero-image-container {
+                position: relative !important;
+                width: 100% !important;
+                max-width: 360px;
+                height: auto !important;
+                top: 0 !important;
+                right: auto !important;
+                margin: 12px auto 30px;
+                overflow: visible !important;
+                z-index: 1;
+            }
+            .hero-image-container img {
+                width: 100% !important;
+                height: auto !important;
+                display: block !important;
+                transform: translateX(-75px) scale(1.5) !important;
+                transform-origin: center center !important;
+                object-fit: contain !important;
+            }
+
+            .hero-text h1 {
+                font-size: 24px !important;
+                white-space: nowrap !important;
+                letter-spacing: 0.6px;
+            }
+
+            /* Section Stacking for Mobile Below Hero */
+            .about-section { padding: 5px 5% 30px !important; }
+            .about-section h2 { font-size: 20px !important; margin-bottom: 40px !important; line-height: 1.2; }
+            .about-content { flex-direction: column !important; margin-left: 0 !important; align-items: center !important; }
+            .about-visual { display: none !important; }
+            .right-column-group {
+                flex-direction: row !important;
+                align-items: flex-start !important;
+                justify-content: center !important;
+                margin-left: 0 !important;
+                gap: 36px !important;
+                width: 100% !important;
+                max-width: 360px;
+                margin-top: 6px;
+            }
+
+            .feature-strip-container {
+                flex: 0 0 84px !important;
+                display: flex !important;
+                justify-content: center !important;
+            }
+
+            .feature-strip-container img {
+                width: 84px !important;
+                height: 360px !important;
+                object-fit: contain !important;
+                display: block !important;
+                transform: translateY(70px) !important;
+            }
+
+            .features-list {
+                height: 360px !important;
+                gap: 0 !important;
+                flex: 1;
+                text-align: left;
+                justify-content: space-between !important;
+                padding: 20px 0 !important;
+            }
+
+            .feature-title { font-size: 18px !important; line-height: 1.15; }
+            .feature-sub { font-size: 13px !important; line-height: 1.25; margin-top: 8px !important; }
+            .feature-text { padding: 18px 0 !important; }
+            .btn-process { padding: 14px 30px !important; font-size: 14px !important; margin-top: 20px !important; }
+
+            .essence-section { padding: 60px 5% 20px !important; }
+            .essence-section h2 { font-size: 20px !important; padding-right: 0 !important; margin-bottom: 22px !important; }
+            .essence-container { flex-direction: column !important; gap: 30px; }
+            .essence-content { flex: 0 0 100% !important; text-align: left !important; }
+            .essence-content h3 { font-size: 18px !important; margin-top: 6px !important; margin-bottom: 12px !important; margin-left: -40px !important; }
+            .essence-body-desktop { display: none !important; }
+            .essence-body-mobile { display: block !important; }
+            .essence-content p { font-size: 14px !important; text-align: left !important; margin-left: -40px !important; }
+            .essence-image { flex: 0 0 100% !important; transform: none !important; justify-content: flex-end !important; }
+            .essence-image img { transform: translateY(-48px) translateX(12px) scale(1.3) !important; transform-origin: center right !important; max-height: 400px !important; }
+
+            .experience-section { padding: 60px 5% 90px !important; text-align: left !important; }
+            .experience-header { margin-bottom: 46px !important; text-align: center !important; }
+            .experience-header h2 { font-size: 20px !important; margin-bottom: 6px !important; }
+            .experience-header p { font-size: 14px !important; font-weight: 500 !important; }
+            .experience-grid { flex-direction: column !important; gap: 64px !important; align-items: stretch !important; }
+            .experience-card { width: 100% !important; display: grid !important; grid-template-columns: 170px 1fr !important; column-gap: 44px !important; align-items: center !important; text-align: left !important; }
+            .card-image-wrapper { max-width: 170px !important; margin-bottom: 0 !important; }
+            .main-card-img { border-radius: 46px !important; }
+            .floating-icon { width: 56px !important; height: 56px !important; bottom: -18px !important; box-shadow: 0 10px 22px rgba(0,0,0,0.06) !important; }
+            .floating-icon img { width: 28px !important; transform: none !important; }
+            .experience-card h3, .experience-card p { grid-column: 2 !important; }
+            .cooking-card .floating-icon img { width: 40px !important; }
+            .aroma-card .floating-icon img { width: 34px !important; }
+            .experience-card h3 { font-size: 18px !important; margin-bottom: 0 !important; letter-spacing: 2px !important; text-align: center !important; }
+            .experience-card h3::after { content: ''; display: block; width: 92px; height: 2px; background-color: var(--crown-gold); margin: 6px auto 0; line-height: 0; }
+            .experience-card p { font-size: 13px !important; max-width: 170px !important; line-height: 1.2 !important; text-align: center !important; margin: 0 auto 0 !important; transform: translateY(-60px) !important; }
+            .experience-card:hover { transform: none !important; }
+            .experience-card:hover .main-card-img { transform: none !important; }
+            .experience-card:hover .floating-icon { transform: translateX(-50%) !important; box-shadow: 0 10px 22px rgba(0,0,0,0.06) !important; }
+
+            .delivery-header h2 { font-size: 20px !important; }
+            .delivery-container { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 !important; }
+            .delivery-content { display: contents !important; }
+            .serving-box { display: contents !important; }
+            .delivery-visual { grid-column: 1 !important; order: 3 !important; position: relative; z-index: 1; }
+            .delivery-visual img { width: 100% !important; transform: scale(3.0) translateX(40px) !important; display: block; }
+            .delivery-cta { grid-column: 2 !important; order: 4 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; position: relative; z-index: 10; }
+            .delivery-cta .btn-shop-gold { padding: 10px 20px !important; font-size: 12px !important; }
+            .delivery-tag { font-size: 10px !important; text-align: center; gap: 4px !important; }
+            .delivery-tag .premium-box-icon { transform: translate(-43px, 7px) !important; }
+            .serving-box h3 { font-size: 18px !important; grid-column: 1 / -1 !important; order: 1 !important; text-align: center; }
+            .serving-box p { font-size: 16px !important; grid-column: 1 / -1 !important; order: 2 !important; text-align: center; position: relative; z-index: 10; }
+
+            .connect-section { display: flex !important; flex-direction: column !important; gap: 40px !important; }
+            .connect-header { margin-bottom: 0 !important; }
+            .connect-header h2 { font-size: 20px !important; margin-bottom: 0 !important; }
+            .connect-header p { font-size: 18px !important; margin-top: -3px !important; }
+            .connect-grid { display: contents !important; }
+            .contact-reveal-wrapper { order: 1 !important; position: relative !important; transform: translateX(-160px) !important; opacity: 1 !important; }
+            .wholesale-cta-block { order: 2 !important; margin-left: 0 !important; width: 100% !important; }
+            .stat-message { order: 3 !important; text-align: center; }
+            .stat-message h3 { margin: 0 auto; }
+            .contact-details { width: 100% !important; padding: 30px !important; }
+            .wholesale-footer { order: 4 !important; }
+
+            .legal-bar { display: flex !important; flex-direction: row !important; padding: 14px 5% !important; align-items: flex-end !important; justify-content: space-between !important; }
+            .legal-bar span:first-child { font-size: 16px !important; letter-spacing: 3px !important; border: none !important; text-align: left !important; }
+            .legal-bar span:nth-child(2) { text-align: center !important; font-size: 10px !important; }
+            .legal-bar span:nth-child(3) { text-align: right !important; font-size: 10px !important; white-space: nowrap !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-stack">
+            <div class="logo-container"><img src="Crown logo.png" alt="Crown Logo"></div>
+            <div class="brand-text-main">CROWN</div>
+            <div class="brand-text-sub">PROMISE OF GOOD HEALTH</div>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+        </button>
+        <nav id="nav-links">
+            <a href="#home">About</a>
+            <a href="#about">Benefits</a>
+            <a href="#delivery">Delivery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <span class="hero-tagline reveal-up">100% Pure and natural.</span>
+            <div class="hero-title-group reveal-up delay-1">
+                <h1>CROWN COCONUT OIL</h1>
+                <h2>Promise Of Good Health</h2>
+            </div>
+            <p class="hero-desc reveal-up delay-2">Crafted from the finest coconuts, perfect for cooking, skincare, and daily nourishment.</p>
+            <div class="btn-group desktop-cta reveal-up delay-3">
+                <a href="https://wa.me/919495006370?text=Hi%2C%20I%20would%20like%20to%20order%20Crown%20Coconut%20Oil" class="btn-gold">Order now <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                <a href="#" class="btn-outline">Learn more</a>
+            </div>
+        </div>
+        <div class="hero-image-container hero-image-reveal"><picture><source srcset="heromob.png.png" media="(max-width: 768px)"><img src="Herooo img.png" alt="Crown"></picture></div>
+        <div class="btn-group mobile-cta reveal-up delay-3">
+            <a href="https://wa.me/919495006370?text=Hi%2C%20I%20would%20like%20to%20order%20Crown%20Coconut%20Oil" class="btn-gold">Order now <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            <a href="#" class="btn-outline">Learn more</a>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <h2 class="reveal-up">What Makes <span>Crown</span> Coconut Oil Special?</h2>
+        <div class="about-content">
+            <div class="about-visual">
+                <div class="about-visual-wrapper about-visual-reveal">
+                    <img src="About img.png" alt="Benefits">
+                </div>
+            </div>
+            <div class="right-column-group">
+                <div class="feature-strip-container reveal-up"><img src="Icon strip.png" alt="Strip"></div>
+                <div class="features-list reveal-right">
+                    <div class="feature-text"><p class="feature-title">100% free from</p><p class="feature-sub">carbon and sulfur</p></div>
+                    <div class="feature-text"><p class="feature-title">Sourced from Kerala's</p><p class="feature-sub">coastal regions</p></div>
+                    <div class="feature-text"><p class="feature-title">Air dried with</p><p class="feature-sub">gentle heat</p></div>
+                    <div class="feature-text"><p class="feature-title">Multi-layered</p><p class="feature-sub">high density cotton filtered</p></div>
+                    <a href="#" class="btn-process"><span>Explore full process</span> <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="essence-section" id="essence">
+        <h2 class="reveal-up">The Essence Of <span>Coconut</span></h2>
+        <div class="essence-container">
+            <div class="essence-content">
+                <h3 class="reveal-left">Rooted in <span>Nature</span></h3>
+                <p class="reveal-left delay-1 essence-body-desktop">Shaped by tropical coastal climates, each coconut develops its natural richness through sunlight, sea air, and time. Carefully matured in its natural environment, it reflects the purity and simplicity of its origin.</p>
+                <p class="reveal-left delay-1 essence-body-mobile">Shaped by tropical coastal climates,<br>each coconut develops its natural<br>richness through sunlight, sea air,<br>and time. Carefully matured in<br>its natural environment,<br>it reflects the purity and<br>simplicity of its origin.</p>
+            </div>
+            <div class="essence-image essence-image-reveal"><img src="coconutssss.png" alt="Nature"></div>
+        </div>
+    </section>
+
+    <section class="experience-section" id="experience">
+        <div class="experience-header">
+            <h2 class="reveal-up"><span>Pure</span> In Every Use</h2>
+            <p class="reveal-up delay-1">More than purity—an experience</p>
+        </div>
+        <div class="experience-grid">
+            <div class="experience-card aroma-card reveal-up stagger-1">
+                <div class="card-image-wrapper"><img src="Aroma mask.png" alt="Aroma" class="main-card-img"><div class="floating-icon"><img src="Flower.png" alt="Icon"></div></div>
+                <h3>Aroma</h3><p>Soft, natural coconut scent.</p>
+            </div>
+            <div class="experience-card texture-card reveal-up stagger-2">
+                <div class="card-image-wrapper"><img src="Texture mask.png" alt="Texture" class="main-card-img"><div class="floating-icon"><img src="Drop.png" alt="Icon"></div></div>
+                <h3>Texture</h3><p>Lightweight, smooth flow.</p>
+            </div>
+            <div class="experience-card cooking-card reveal-up stagger-3">
+                <div class="card-image-wrapper"><img src="Cooking mask.png" alt="Cooking" class="main-card-img"><div class="floating-icon"><img src="Cooker.png" alt="Icon"></div></div>
+                <h3>Cooking</h3><p>Light, clean for everyday cooking.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="delivery-section" id="delivery">
+        <div class="delivery-header"><h2 class="reveal-up">Delivered To You At Your Doorstep</h2></div>
+        <div class="delivery-container">
+            <div class="delivery-visual delivery-image-reveal"><img src="Delivery img.png" alt="Delivery"></div>
+            <div class="delivery-content">
+                <div class="serving-box">
+                    <h3 class="reveal-right delay-1">Serving across India</h3>
+                    <p class="reveal-right delay-2">Get 100% pure and natural coconut oil delivered to your doorstep. Each bottle is carefully packed to preserve its freshness and quality. Trusted by thousands of customers across India.</p>
+                    <div class="delivery-cta reveal-right delay-3">
+                        <a href="https://wa.me/919495006370?text=Hi%2C%20I%20would%20like%20to%20order%20Crown%20Coconut%20Oil" class="btn-shop-gold">Order now <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                        <div class="delivery-tag">
+                            <span>Home delivery available all over India</span>
+                            <svg class="premium-box-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 8L12 3L3 8V16L12 21L21 16V8Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3 8L12 13L21 8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 13V21" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7.5 5.5L16.5 10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="connect-section" id="contact">
+        <div class="connect-header">
+            <h2 class="reveal-up">Connect With <span>Crown</span></h2>
+            <p class="reveal-up delay-1">Contact us for orders or queries</p>
+        </div>
+
+        <div class="connect-grid">
+            <div class="stat-message reveal-left stagger-1">
+                <h3>We Serve More Than 10,000 Bottles Annually.</h3>
+            </div>
+            
+            <div class="contact-reveal-wrapper stagger-2">
+                <div class="contact-details">
+                    <h4>Let's Connect</h4>
+                    <a href="https://wa.me/919495006370" class="contact-link">
+                        <img src="whatsapp.png" alt="WA"> +91 9495006370
+                    </a>
+                    <a href="https://www.instagram.com/crowncoconutoil?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="contact-link">
+                        <img src="instagram (1).png" alt="IG"> @crowncoconutoil
+                    </a>
+                    <a href="mailto:bijubrandmark@gmail.com" class="contact-link">
+                        <img src="mail.png" alt="Mail"> bijubrandmark@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="wholesale-cta-block reveal-right stagger-3">
+                <h4>For Wholesale Orders</h4>
+                <a href="https://wa.me/919495006370" class="btn-whatsapp-cta"><img src="whatsapp.png" alt="WA"> Whatsapp</a>
+                <p>Contact us on Whatsapp</p>
+            </div>
+        </div>
+
+        <div class="wholesale-footer reveal-up">
+            <div class="footer-flex">
+                <div class="footer-brand-stack">
+                    <img src="Crown logo.png" alt="Logo">
+                    <div class="brand-text-main">CROWN</div>
+                    <div class="brand-text-sub">PROMISE OF GOOD HEALTH</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="legal-bar">
+        <span>CROWN</span>
+        <span>@2026 Crown.<br>all rights reserved</span>
+        <span>Crafted with Care</span>
+    </footer>
+
+    <script>
+        window.addEventListener("load", () => {
+            document.body.classList.add("loaded");
+
+            // Hero immediate activation
+            document.querySelectorAll('#home .reveal-up, #home .reveal-left, #home .reveal-right, #home .reveal-scale')
+                .forEach((el) => { el.classList.add('active'); });
+            document.querySelector('.hero-image-reveal').classList.add('active');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) { entry.target.classList.add('active'); }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll(`
+                .reveal-up, .reveal-left, .reveal-right, .reveal-scale, 
+                .reveal-rotate, .reveal-down,
+                .about-visual-reveal, .essence-image-reveal, 
+                .delivery-image-reveal, .contact-reveal-wrapper
+            `).forEach(el => observer.observe(el));
+        });
+
+        let lastScrollTop = 0;
+        const navLinks = document.getElementById("nav-links");
+        const navToggle = document.querySelector(".menu-toggle");
+        const headerEl = document.querySelector("header");
+        
+        window.addEventListener("scroll", function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (window.innerWidth <= 768) {
+                if (scrollTop > lastScrollTop && scrollTop > 150) {
+                    headerEl.classList.add("header-hidden");
+                    navLinks.classList.add("nav-hidden");
+                } else {
+                    headerEl.classList.remove("header-hidden");
+                    navLinks.classList.remove("nav-hidden");
+                }
+            } else {
+                if (scrollTop > lastScrollTop && scrollTop > 150) {
+                    navLinks.classList.add("nav-hidden");
+                } else {
+                    navLinks.classList.remove("nav-hidden");
+                }
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+
+        if (navToggle && navLinks) {
+            const setOpen = (open) => {
+                navLinks.classList.toggle("is-open", open);
+                navToggle.setAttribute("aria-expanded", String(open));
+                navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+            };
+
+            navToggle.addEventListener("click", () => {
+                navLinks.classList.remove("nav-hidden");
+                headerEl.classList.remove("header-hidden");
+                setOpen(!navLinks.classList.contains("is-open"));
+            });
+
+            navLinks.querySelectorAll("a").forEach((a) => {
+                a.addEventListener("click", () => setOpen(false));
+            });
+
+            document.addEventListener("click", (e) => {
+                if (window.innerWidth > 768) return;
+                if (!navLinks.classList.contains("is-open")) return;
+                if (navLinks.contains(e.target) || navToggle.contains(e.target)) return;
+                setOpen(false);
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 768) setOpen(false);
+            });
+        }
+    </script>
+</body>
+</html>
